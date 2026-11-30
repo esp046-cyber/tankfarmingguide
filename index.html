@@ -56,6 +56,7 @@
         </div>
       </a>
       <div class="actions">
+        <button type="button" id="searchBtn" class="btn ghost" aria-label="Search guide (Shortcut: /)">&#128269; Search <kbd>/</kbd></button>
         <button type="button" id="themeBtn" class="btn ghost" aria-label="Switch color theme">Theme: Auto</button>
         <button type="button" id="installBtn" class="btn">Install App</button>
       </div>
@@ -67,7 +68,7 @@
       <li><a href="#overview" data-r="overview"><span class="ni" aria-hidden="true">&#9673;</span><span>Home</span></a></li>
       <li><a href="#learn" data-r="learn"><span class="ni" aria-hidden="true">&#9998;</span><span>Learn</span></a></li>
       <li><a href="#phases" data-r="phases"><span class="ni" aria-hidden="true">&#10003;</span><span>Phases</span></a></li>
-      <li><a href="#architecture" data-r="architecture"><span class="ni" aria-hidden="true">&#9638;</span><span>Network</span></a></li>
+      <li><a href="#architecture" data-r="architecture"><span class="ni" aria-hidden="true">&#9638;</span><span>Simulate</span></a></li>
       <li><a href="#calculators" data-r="calculators"><span class="ni" aria-hidden="true">&#8721;</span><span>Calcs</span></a></li>
       <li><a href="#reference" data-r="reference"><span class="ni" aria-hidden="true">&#9776;</span><span>Lookup</span></a></li>
     </ul>
@@ -117,11 +118,13 @@
         </div>
       </div>
 
+      <div id="execKpis" class="kpi-strip" aria-label="Live commissioning and learning KPIs"></div>
+
       <div class="tiles" aria-label="Quick module shortcuts">
         <a class="tile" href="#learn">
           <span class="tile-ic" aria-hidden="true">&#9998;</span>
           <b>New to tank farms?</b>
-          <span>Start with 6 short lessons &amp; quiz</span>
+          <span>9-level pathway, loop reader &amp; quiz</span>
         </a>
         <a class="tile" href="#phases">
           <span class="tile-ic" aria-hidden="true">&#10003;</span>
@@ -130,13 +133,13 @@
         </a>
         <a class="tile" href="#architecture">
           <span class="tile-ic" aria-hidden="true">&#9638;</span>
-          <b>Failover simulator</b>
-          <span>Break MRP ring, fail OS or CPU</span>
+          <b>SCADA simulators (11)</b>
+          <span>MRP ring, transfers, SIS, APL, PID</span>
         </a>
         <a class="tile" href="#calculators">
           <span class="tile-ic" aria-hidden="true">&#8721;</span>
           <b>Field calculators</b>
-          <span>Ullage, 4–20 mA, OTDR, fill time</span>
+          <span>15 tools: strapping, pump, velocity, API 2350</span>
         </a>
       </div>
 
@@ -162,9 +165,19 @@
           <h2>Field settings &amp; offline</h2>
           <p id="offl" class="badge" role="status">Preparing offline cache&hellip;</p>
           <p class="meta">All checklists, notes, and calculators run 100% locally in your browser with zero external dependencies.</p>
+          <div class="ov-learn">
+            <div class="card-head">
+              <strong>Learning pathway</strong>
+              <span id="ovLearnTxt" class="meta">Level 0 of 9 complete (0%)</span>
+            </div>
+            <div class="bar" role="progressbar" aria-label="Learning pathway mastery" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ovLearnBar"><i></i></div>
+          </div>
           <div class="stack">
             <button type="button" class="btn ghost" id="txtBtn">Text size: normal</button>
             <button type="button" class="btn ghost" id="shareBtn">Share this app</button>
+            <button type="button" class="btn ghost" id="backupAllBtn">Full Backup (.json)</button>
+            <button type="button" class="btn ghost" id="restoreAllBtn">Restore Backup (.json)</button>
+            <input type="file" id="restoreFile" accept="application/json,.json" hidden aria-label="Choose full backup JSON file">
           </div>
         </article>
       </div>
@@ -193,6 +206,19 @@
       </div>
 
       <article class="card">
+        <div class="card-head">
+          <h2>Pinned field tools</h2>
+          <a class="meta link-plain" href="#calculators">View all 15 calculators &rarr;</a>
+        </div>
+        <div class="chips" id="pinnedTools"></div>
+      </article>
+
+      <article class="card">
+        <h2>Learning &amp; commissioning milestones</h2>
+        <div class="chips" id="achBadges" aria-label="Unlocked achievement badges"></div>
+      </article>
+
+      <article class="card">
         <h2>Key terms</h2>
         <p class="note">Tap any term for a plain-English explanation and why it matters on site.</p>
         <div class="chips" id="terms"></div>
@@ -207,7 +233,41 @@
         <p class="lead">New to tank farms? Work through the six lessons, inspect standard signals, then test your readiness.</p>
       </div>
 
-      <h2 class="sh">Six short lessons</h2>
+            <div class="card prog">
+        <div class="card-head">
+          <h2>9-Level SCADA Engineer Learning Pathway</h2>
+          <span id="learnTxt" class="meta" aria-live="polite">Level 0 of 9 complete (0%)</span>
+        </div>
+        <div class="bar" role="progressbar" aria-label="SCADA engineer learning pathway progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="learnBar"><i></i></div>
+        <p class="meta">Open any level to read key field concepts, pass the quick check, and track your mastery offline.</p>
+      </div>
+      <div id="pathwayList" class="stack-sm"></div>
+
+      <h2 class="sh">Interactive loop diagram reader (Field &rarr; OS)</h2>
+      <div class="card">
+        <p class="meta">Tap or focus any stage from Zone 1 field transmitter to Control Room OS to see what to check during Phase 5 loop checks.</p>
+        <div class="svgw">
+          <svg id="loopSvg" viewBox="0 0 800 120" role="group" aria-label="Interactive 4-20 mA tank level instrument loop diagram"></svg>
+        </div>
+        <div id="loopInfo" class="sub-panel" aria-live="polite"></div>
+      </div>
+
+      <h2 class="sh">Instrument datasheet walkthrough (BPCS vs. SIL-2 SIS)</h2>
+      <div class="card">
+        <div id="dsTabs" class="chips" role="group" aria-label="Select instrument datasheet"></div>
+        <div id="dsBody" aria-live="polite"></div>
+      </div>
+
+      <h2 class="sh">Industrial networking &amp; OT cybersecurity (IEC 62443)</h2>
+      <div class="card">
+        <p class="meta">Select any Purdue-model zone to inspect protocols, firewall/DMZ boundaries, and hardening rules.</p>
+        <div class="svgw">
+          <svg id="otSvg" viewBox="0 0 740 296" role="group" aria-label="Interactive Purdue model OT cybersecurity zones diagram"></svg>
+        </div>
+        <div id="otInfo" class="sub-panel" aria-live="polite"></div>
+      </div>
+
+      <h2 class="sh">Six short quick-start lessons</h2>
       <div id="lessons" class="stack-sm"></div>
 
       <div class="bento-tables">
@@ -255,7 +315,10 @@
         </div>
       </div>
 
-      <h2 class="sh">Test yourself</h2>
+            <h2 class="sh">Field readiness capstone exam (25 questions)</h2>
+      <div class="card" id="capstoneBox"></div>
+
+      <h2 class="sh">Quick 6-question check</h2>
       <div class="card" id="quiz"></div>
 
       <div class="grid">
@@ -282,67 +345,212 @@
       <div id="gloss" class="grid"></div>
     </section>
 
-    <!-- 3. EXECUTION PHASES -->
+    <!-- 3. EXECUTION PHASES & COMMISSIONING SUITE -->
     <section id="phases" aria-labelledby="h-ph" hidden>
       <div class="sec-head">
-        <span class="eyebrow">Project Delivery · 6 Phases</span>
-        <h1 id="h-ph">Execution phases</h1>
-        <p class="lead">Track deliverables, Fujairah field tips, acceptance criteria, and personal commissioning notes.</p>
+        <span class="eyebrow">Project Delivery &amp; Commissioning Suite</span>
+        <h1 id="h-ph">Phases, loop checks &amp; SAT punch list</h1>
+        <p class="lead">Manage the 6 execution phases, tag-level I/O loop registers, FAT/SAT Category A/B/C punch lists, and daily site progress reports offline.</p>
       </div>
 
-      <div class="card prog">
-        <div class="card-head">
-          <h2>Checklist status</h2>
-          <span id="phTxt" class="meta" aria-live="polite">0% complete</span>
+      <div id="phaseSubTabs" class="chips sim-tabs" role="group" aria-label="Commissioning suite tabs">
+        <button type="button" class="chip active" data-ptab="tracker" aria-pressed="true">6-Phase Tracker</button>
+        <button type="button" class="chip" data-ptab="loops" aria-pressed="false">I/O Loop Check Tracker</button>
+        <button type="button" class="chip" data-ptab="punch" aria-pressed="false">FAT/SAT Punch List (A/B/C)</button>
+        <button type="button" class="chip" data-ptab="daily" aria-pressed="false">Daily Site Report</button>
+      </div>
+
+      <!-- Sub-Tab 1: 6-Phase Execution Tracker (Original preserved) -->
+      <div id="phasePaneTracker" class="stack-sm">
+        <div class="card prog">
+          <div class="card-head">
+            <h2>Checklist status</h2>
+            <span id="phTxt" class="meta" aria-live="polite">0% complete</span>
+          </div>
+          <div class="bar" role="progressbar" aria-label="Execution phases completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="phBar"><i></i></div>
+          <div class="row">
+            <button type="button" class="btn" id="expJson">Export JSON</button>
+            <button type="button" class="btn" id="expCsv">Export CSV</button>
+            <button type="button" class="btn ghost" id="phSample">Load sample data</button>
+            <button type="button" class="btn ghost" id="printBtn">Print report</button>
+            <button type="button" class="btn ghost danger" id="clrBtn">Reset data</button>
+          </div>
         </div>
-        <div class="bar" role="progressbar" aria-label="Execution phases completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="phBar"><i></i></div>
-        <div class="row">
-          <button type="button" class="btn" id="expJson">Export JSON</button>
-          <button type="button" class="btn" id="expCsv">Export CSV</button>
-          <button type="button" class="btn ghost" id="phSample">Load sample data</button>
-          <button type="button" class="btn ghost" id="printBtn">Print report</button>
-          <button type="button" class="btn ghost danger" id="clrBtn">Reset data</button>
+
+        <div id="phList" class="stack-sm">
+          <div class="skel" aria-hidden="true"></div>
+          <div class="skel" aria-hidden="true"></div>
         </div>
       </div>
 
-      <div id="phList" class="stack-sm">
-        <div class="skel" aria-hidden="true"></div>
-        <div class="skel" aria-hidden="true"></div>
+      <!-- Sub-Tab 2: Tag-Level I/O Loop Check Tracker -->
+      <div id="phasePaneLoops" class="stack-sm" hidden>
+        <form class="card" id="loopAddForm" autocomplete="off">
+          <div class="card-head">
+            <h2>Add instrument / I/O loop tag</h2>
+            <div id="loopKpi" class="row-inline"></div>
+          </div>
+          <div class="fields">
+            <label>Tag ID<input type="text" name="tag" placeholder="e.g. TK102_LT_001" required></label>
+            <label>Tank / Area<input type="text" name="area" placeholder="e.g. TK-102 / Dyke 1"></label>
+            <label>Signal Type
+              <select name="type">
+                <option value="AI">AI (4–20 mA / HART)</option>
+                <option value="AO">AO (Control Valve)</option>
+                <option value="DI">DI (Feedback / Switch)</option>
+                <option value="DO">DO (Command)</option>
+                <option value="SIS">SIS (SIL-2 Trip)</option>
+              </select>
+            </label>
+            <label>Range / Setpoint<input type="text" name="range" placeholder="e.g. 0–20 m"></label>
+            <label>Witness<input type="text" name="witness" placeholder="e.g. POF-Ops"></label>
+            <label>Field Note<input type="text" name="note" placeholder="optional remark"></label>
+          </div>
+          <div class="row">
+            <button type="submit" class="btn">Add Tag to Register</button>
+            <button type="button" class="btn ghost" id="loopLoadSample">Load Fujairah sample tags</button>
+            <button type="button" class="btn ghost" id="loopExpCsv">Export CSV</button>
+            <button type="button" class="btn ghost" id="loopExpJson">Export JSON</button>
+          </div>
+        </form>
+
+        <div class="card">
+          <div class="card-head">
+            <div id="loopFilters" class="chips" role="group" aria-label="Filter loop tags">
+              <button type="button" class="chip active" data-lf="ALL" aria-pressed="true">All</button>
+              <button type="button" class="chip" data-lf="PENDING" aria-pressed="false">Pending</button>
+              <button type="button" class="chip" data-lf="PASS" aria-pressed="false">Passed</button>
+              <button type="button" class="chip" data-lf="FAIL" aria-pressed="false">Failed</button>
+              <button type="button" class="chip" data-lf="SIS" aria-pressed="false">SIL-2 SIS</button>
+            </div>
+            <label class="search mini-search"><span class="sr-only">Search loop tags</span><input type="search" id="loopSearch" placeholder="Filter tag or area..."></label>
+          </div>
+          <div id="loopTrackerBody" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- Sub-Tab 3: FAT / SAT Punch List Manager -->
+      <div id="phasePanePunch" class="stack-sm" hidden>
+        <form class="card" id="punchAddForm" autocomplete="off">
+          <div class="card-head">
+            <h2>Log FAT / SAT punch item</h2>
+            <div id="punchKpi" class="row-inline"></div>
+          </div>
+          <div class="fields">
+            <label>Category
+              <select name="cat">
+                <option value="A">Category A (Safety / Blocker)</option>
+                <option value="B">Category B (Pre-Handover)</option>
+                <option value="C">Category C (Minor / Cosmetic)</option>
+              </select>
+            </label>
+            <label>Subsystem
+              <select name="sys">
+                <option value="SIL-2 SIS">SIL-2 SIS</option>
+                <option value="S7-410-H">S7-410-H AS</option>
+                <option value="PCS 7 OS">PCS 7 OS / Historian</option>
+                <option value="Fiber / MRP">Fiber / MRP Ring</option>
+                <option value="Field / ATG">Field / Radar ATG</option>
+                <option value="MOV / MCC">MOV / MCC</option>
+              </select>
+            </label>
+            <label>Tag / Drawing Ref<input type="text" name="ref" placeholder="e.g. TK101_LSHH_001"></label>
+            <label>Action Owner<input type="text" name="owner" placeholder="e.g. E&amp;I Contractor"></label>
+            <label>Target Close Date<input type="date" name="due"></label>
+          </div>
+          <label>Defect / Punch Description<textarea name="desc" rows="2" placeholder="Describe the observed defect and required corrective action..." required></textarea></label>
+          <div class="row">
+            <button type="submit" class="btn">Log Punch Item</button>
+            <button type="button" class="btn ghost" id="punchLoadSample">Load sample punch list</button>
+            <button type="button" class="btn ghost" id="punchExpCsv">Export CSV</button>
+            <button type="button" class="btn ghost" id="punchExpJson">Export JSON</button>
+          </div>
+        </form>
+
+        <div id="punchFilters" class="chips" role="group" aria-label="Filter punch list">
+          <button type="button" class="chip active" data-pf="ALL" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-pf="A" aria-pressed="false">Cat A (Blockers)</button>
+          <button type="button" class="chip" data-pf="B" aria-pressed="false">Cat B</button>
+          <button type="button" class="chip" data-pf="C" aria-pressed="false">Cat C</button>
+          <button type="button" class="chip" data-pf="OPEN" aria-pressed="false">Open Only</button>
+          <button type="button" class="chip" data-pf="CLOSED" aria-pressed="false">Closed</button>
+        </div>
+        <div id="punchListBody" class="stack-sm" aria-live="polite"></div>
+      </div>
+
+      <!-- Sub-Tab 4: Daily Site Progress Report Generator -->
+      <div id="phasePaneDaily" class="stack-sm" hidden>
+        <form class="card" id="dailyForm" autocomplete="off">
+          <div class="card-head">
+            <h2>Daily site progress report</h2>
+            <button type="button" class="btn ghost" id="dailyPullStats">Pull Live App Metrics</button>
+          </div>
+          <div class="fields">
+            <label>Date<input type="date" name="date"></label>
+            <label>Site / Terminal<input type="text" name="site"></label>
+            <label>Shift<input type="text" name="shift"></label>
+            <label>Permit to Work (PTW #)<input type="text" name="ptw" placeholder="e.g. PTW-2026-1142"></label>
+            <label>Ambient Temp (&deg;C)<input type="number" inputmode="decimal" name="temp"></label>
+            <label>Lead Engineer<input type="text" name="lead" placeholder="Your name"></label>
+            <label>Client / Authority Witness<input type="text" name="witness" placeholder="e.g. POF Commissioning Rep"></label>
+          </div>
+          <div class="stack">
+            <label>Activities Completed Today<textarea name="doneToday" rows="3" placeholder="Loops verified, OTDR traces passed, FAT/SAT milestones..."></textarea></label>
+            <label>Plan for Next Shift<textarea name="planNext" rows="2" placeholder="Scheduled PTWs, witness tests, punch closeouts..."></textarea></label>
+            <label>HSE, PTW &amp; Site Observations<textarea name="hse" rows="2"></textarea></label>
+          </div>
+          <div class="row">
+            <button type="button" class="btn" id="dailyCopy">Copy Report Text</button>
+            <button type="button" class="btn ghost" id="dailyDownload">Download .txt</button>
+            <button type="button" class="btn ghost" id="dailyPrint">Print / Save PDF</button>
+          </div>
+        </form>
+
+        <div class="card">
+          <h3>Live Printable Report Preview</h3>
+          <pre id="dailyPreview" class="log-pre mono daily-pre"></pre>
+        </div>
       </div>
     </section>
 
-    <!-- 4. ARCHITECTURE & RING SIMULATOR -->
+    <!-- 4. SIMULATE HUB (MRP RING + 10 INTERACTIVE SCADA SIMULATORS) -->
     <section id="architecture" aria-labelledby="h-ar" hidden>
       <div class="sec-head">
-        <span class="eyebrow">Redundancy · Fault Simulation</span>
-        <h1 id="h-ar">Architecture &amp; ring explorer</h1>
+        <span class="eyebrow">Interactive Labs · 11 Simulators</span>
+        <h1 id="h-ar">SCADA &amp; plant simulators</h1>
         <p class="lead">
-          Select any node for hardware specs and failover behaviour, then toggle fault switches to simulate live disruptions.
+          Explore the redundant PCS 7 network plus 10 hands-on plant, safety, APL, PID, and instrumentation simulators—each with a 4-layer Plant &rarr; PLC/SIS &rarr; SCADA &rarr; Operator breakdown.
           <button type="button" class="tip" data-g="mrp" aria-expanded="false" aria-label="What is an MRP fiber ring?">?</button>
           <button type="button" class="tip" data-g="sinema" aria-expanded="false" aria-label="What is SINEMA NMS?">?</button>
         </p>
       </div>
 
-      <div class="card sim-bar">
-        <div class="row sw" role="group" aria-label="Fault injection switches">
-          <label class="chk"><input type="checkbox" id="fBrk"><span>Break fiber ring</span></label>
-          <label class="chk"><input type="checkbox" id="fSrv"><span>Fail OS Server A</span></label>
-          <label class="chk"><input type="checkbox" id="fCpu"><span>Fail CPU A</span></label>
+      <div id="simTabs" class="chips sim-tabs" role="group" aria-label="Select simulator lab"></div>
+
+      <div id="simPanelMrp" class="stack-sm">
+        <div class="card sim-bar">
+          <div class="row sw" role="group" aria-label="Fault injection switches">
+            <label class="chk"><input type="checkbox" id="fBrk"><span>Break fiber ring</span></label>
+            <label class="chk"><input type="checkbox" id="fSrv"><span>Fail OS Server A</span></label>
+            <label class="chk"><input type="checkbox" id="fCpu"><span>Fail CPU A</span></label>
+          </div>
+          <p id="simMsg" class="badge ok" role="status">&#10004; All redundant paths and controllers normal</p>
         </div>
-        <p id="simMsg" class="badge ok" role="status">&#10004; All redundant paths and controllers normal</p>
+
+        <div class="card svgw">
+          <svg id="arch" viewBox="0 0 740 382" role="group" aria-label="Interactive tank farm PCS 7 redundant network topology"></svg>
+        </div>
+
+        <p class="note">Tap a node button below or click directly inside the schematic above.</p>
+        <div class="chips" id="nodeBtns" role="group" aria-label="Network nodes"></div>
+
+        <div class="card" id="nodeInfo" aria-live="polite">
+          <h2>Select a node</h2>
+          <p class="meta">Details, redundancy failover behaviour, and protocol wiring appear here.</p>
+        </div>
       </div>
 
-      <div class="card svgw">
-        <svg id="arch" viewBox="0 0 740 382" role="group" aria-label="Interactive tank farm PCS 7 redundant network topology"></svg>
-      </div>
-
-      <p class="note">Tap a node button below or click directly inside the schematic above.</p>
-      <div class="chips" id="nodeBtns" role="group" aria-label="Network nodes"></div>
-
-      <div class="card" id="nodeInfo" aria-live="polite">
-        <h2>Select a node</h2>
-        <p class="meta">Details, redundancy failover behaviour, and protocol wiring appear here.</p>
-      </div>
+      <div id="simStage" hidden></div>
     </section>
 
     <!-- 5. FIELD CALCULATORS -->
@@ -440,6 +648,236 @@
             <button type="button" class="btn ghost" data-sample>Load sample</button>
           </div>
         </form>
+        <form class="card calc" id="cApi" novalidate autocomplete="off">
+          <h2>API Gravity &amp; SG converter</h2>
+          <div class="fields">
+            <label>Fujairah product preset
+              <select name="preset">
+                <option value="">— Custom input —</option>
+                <option value="39.5">Murban Crude (~39.5 &deg;API)</option>
+                <option value="35.5">Gasoil / Diesel (~35.5 &deg;API)</option>
+                <option value="62.0">Naphtha / Gasoline (~62 &deg;API)</option>
+                <option value="14.5">HFO 380 cSt Bunker (~14.5 &deg;API)</option>
+              </select>
+            </label>
+            <label>API Gravity (&deg;API)<input type="number" inputmode="decimal" name="api" value="35.5" step="any"></label>
+            <label>Specific Gravity (60/60)<input type="number" inputmode="decimal" name="sg" value="0.8473" step="any"></label>
+            <label>Density (kg/m&sup3;)<input type="number" inputmode="decimal" name="rho" value="846.5" step="any"></label>
+          </div>
+          <output aria-live="polite"></output>
+          <div class="row">
+            <button type="button" class="btn" data-copy>Copy result</button>
+            <button type="button" class="btn ghost" data-sample>Load sample</button>
+          </div>
+        </form>
+
+        <form class="card calc" id="cVcf" novalidate autocomplete="off">
+          <h2>Temp-compensated volume (VCF)</h2>
+          <div class="fields">
+            <label>Observed volume GOV (m&sup3;)<input type="number" inputmode="decimal" name="gov" value="10000" min="0" step="any"></label>
+            <label>Observed temp (&deg;C)<input type="number" inputmode="decimal" name="temp" value="40" step="any"></label>
+            <label>Reference temp (&deg;C)<input type="number" inputmode="decimal" name="tref" value="15" step="any"></label>
+            <label>Product expansion (&alpha;<sub>15</sub>)
+              <select name="alpha">
+                <option value="0.00083">Crude Oil (0.00083 /&deg;C)</option>
+                <option value="0.00084">Gasoil / Diesel (0.00084 /&deg;C)</option>
+                <option value="0.00118">Naphtha / Gasoline (0.00118 /&deg;C)</option>
+                <option value="0.00068">Heavy Fuel Oil (0.00068 /&deg;C)</option>
+              </select>
+            </label>
+          </div>
+          <output aria-live="polite"></output>
+          <div class="row">
+            <button type="button" class="btn" data-copy>Copy result</button>
+            <button type="button" class="btn ghost" data-sample>Load sample</button>
+          </div>
+        </form>
+
+        <form class="card calc" id="cCal" novalidate autocomplete="off">
+          <h2>5-Point calibration sheet <button type="button" class="tip" data-g="namur" aria-expanded="false" aria-label="What is NAMUR NE43?">?</button></h2>
+          <div class="fields">
+            <label>Instrument Tag<input type="text" name="tag" value="TK101_LT_001" placeholder="e.g. TK101_LT_001"></label>
+            <label>LRV (0%)<input type="number" inputmode="decimal" name="lrv" value="0" step="any"></label>
+            <label>URV (100%)<input type="number" inputmode="decimal" name="urv" value="20" step="any"></label>
+            <label>Unit<input type="text" name="unit" value="m" maxlength="12"></label>
+            <label>Tolerance (&plusmn;% span)<input type="number" inputmode="decimal" name="tol" value="0.5" min="0.01" step="any"></label>
+          </div>
+          <div class="fields cal-pts">
+            <label>Meas @ 0% (4 mA)<input type="number" inputmode="decimal" name="m0" step="any" placeholder="optional"></label>
+            <label>Meas @ 25% (8 mA)<input type="number" inputmode="decimal" name="m25" step="any" placeholder="optional"></label>
+            <label>Meas @ 50% (12 mA)<input type="number" inputmode="decimal" name="m50" step="any" placeholder="optional"></label>
+            <label>Meas @ 75% (16 mA)<input type="number" inputmode="decimal" name="m75" step="any" placeholder="optional"></label>
+            <label>Meas @ 100% (20 mA)<input type="number" inputmode="decimal" name="m100" step="any" placeholder="optional"></label>
+          </div>
+          <output aria-live="polite"></output>
+          <div class="row">
+            <button type="button" class="btn" data-copy>Copy sheet</button>
+            <button type="button" class="btn ghost" data-cal-csv>Export CSV</button>
+            <button type="button" class="btn ghost" data-sample>Load sample</button>
+          </div>
+        </form>
+
+        <form class="card calc" id="cAlarm" novalidate autocomplete="off">
+          <h2>Alarm deadband &amp; hysteresis</h2>
+          <div class="fields">
+            <label>LRV (EU)<input type="number" inputmode="decimal" name="lrv" value="0" step="any"></label>
+            <label>URV (EU)<input type="number" inputmode="decimal" name="urv" value="20" step="any"></label>
+            <label>HH / LAHH<input type="number" inputmode="decimal" name="hh" value="19" step="any"></label>
+            <label>H / LAH<input type="number" inputmode="decimal" name="h" value="17.5" step="any"></label>
+            <label>L / LAL<input type="number" inputmode="decimal" name="l" value="2.5" step="any"></label>
+            <label>LL / LALL<input type="number" inputmode="decimal" name="ll" value="1.2" step="any"></label>
+            <label>Hysteresis (% span)<input type="number" inputmode="decimal" name="hyst" value="1.5" min="0" max="25" step="any"></label>
+          </div>
+          <svg id="alarmBarSvg" class="alarm-bar" viewBox="0 0 100 38" preserveAspectRatio="none" role="img" aria-label="Visual representation of alarm bands from LRV to URV"></svg>
+          <output aria-live="polite"></output>
+          <div class="row">
+            <button type="button" class="btn" data-copy>Copy result</button>
+            <button type="button" class="btn ghost" data-sample>Load sample</button>
+          </div>
+        </form>
+
+        <form class="card calc" id="cStrap" novalidate autocomplete="off">
+          <h2>Strapping table interpolator</h2>
+          <div class="fields">
+            <label>Gauged level (m)<input type="number" inputmode="decimal" name="lvl" value="14.5" min="0" step="any"></label>
+          </div>
+          <label>Calibration pairs: level (m), volume (m&sup3;) — one per line
+            <textarea name="table" rows="5" class="mono">0.0, 0
+0.5, 385
+2.0, 1590
+5.0, 4010
+10.0, 8045
+15.0, 12080
+19.0, 15308
+20.0, 16115</textarea>
+          </label>
+          <output aria-live="polite"></output>
+          <div class="row">
+            <button type="button" class="btn" data-copy>Copy result</button>
+            <button type="button" class="btn ghost" data-sample>Load sample</button>
+          </div>
+        </form>
+
+        <form class="card calc" id="cReconcile" novalidate autocomplete="off">
+          <h2>Inventory &amp; custody reconciliation</h2>
+          <div class="fields">
+            <label>Opening tank GSV (m&sup3;)<input type="number" inputmode="decimal" name="open" value="3240.5" min="0" step="any"></label>
+            <label>Closing tank GSV (m&sup3;)<input type="number" inputmode="decimal" name="close" value="15712.8" min="0" step="any"></label>
+            <label>Meter / Ship parcel (m&sup3;)<input type="number" inputmode="decimal" name="parcel" value="12495.0" min="0" step="any"></label>
+            <label>Tolerance (&plusmn;%)<input type="number" inputmode="decimal" name="tol" value="0.25" min="0.01" max="10" step="any"></label>
+          </div>
+          <output aria-live="polite"></output>
+          <div class="row">
+            <button type="button" class="btn" data-copy>Copy result</button>
+            <button type="button" class="btn ghost" data-sample>Load sample</button>
+          </div>
+        </form>
+
+        <form class="card calc" id="cPipe" novalidate autocomplete="off">
+          <h2>Pipeline velocity &amp; static check</h2>
+          <div class="fields">
+            <label>Nominal pipe (Sch 40 preset)
+              <select name="pipePreset">
+                <option value="">— Custom ID —</option>
+                <option value="154.1">6" Sch 40 (154.1 mm ID)</option>
+                <option value="202.7">8" Sch 40 (202.7 mm ID)</option>
+                <option value="254.5">10" Sch 40 (254.5 mm ID)</option>
+                <option value="303.2">12" Sch 40 (303.2 mm ID)</option>
+                <option value="381" selected>16" Sch 40 (381.0 mm ID)</option>
+                <option value="477.8">20" Sch 40 (477.8 mm ID)</option>
+                <option value="574.6">24" Sch 40 (574.6 mm ID)</option>
+              </select>
+            </label>
+            <label>Pipe internal dia (mm)<input type="number" inputmode="decimal" name="idmm" value="381" min="1" step="any"></label>
+            <label>Flow rate (m&sup3;/h)<input type="number" inputmode="decimal" name="flow" value="1400" min="0" step="any"></label>
+            <label>Transfer stage
+              <select name="mode">
+                <option value="full">Full transfer rate</option>
+                <option value="init">Initial fill (&le; 1.0 m/s API RP 2003)</option>
+              </select>
+            </label>
+          </div>
+          <output aria-live="polite"></output>
+          <div class="row">
+            <button type="button" class="btn" data-copy>Copy result</button>
+            <button type="button" class="btn ghost" data-sample>Load sample</button>
+          </div>
+        </form>
+
+        <form class="card calc" id="cPump" novalidate autocomplete="off">
+          <h2>Pump head, power &amp; motor amps</h2>
+          <div class="fields">
+            <label>Flow rate (m&sup3;/h)<input type="number" inputmode="decimal" name="flow" value="1200" min="0" step="any"></label>
+            <label>Suction P (bar g)<input type="number" inputmode="decimal" name="psuc" value="1.4" step="any"></label>
+            <label>Discharge P (bar g)<input type="number" inputmode="decimal" name="pdis" value="8.6" step="any"></label>
+            <label>Specific gravity (SG)<input type="number" inputmode="decimal" name="sg" value="0.85" min="0.1" step="any"></label>
+            <label>Pump eff. (&eta;p %)<input type="number" inputmode="decimal" name="effp" value="78" min="1" max="100" step="any"></label>
+            <label>Motor eff. (&eta;m %)<input type="number" inputmode="decimal" name="effm" value="94" min="1" max="100" step="any"></label>
+            <label>Voltage (3-ph V)<input type="number" inputmode="numeric" name="volt" value="400" min="100"></label>
+            <label>Power factor (PF)<input type="number" inputmode="decimal" name="pf" value="0.88" min="0.1" max="1" step="0.01"></label>
+          </div>
+          <output aria-live="polite"></output>
+          <div class="row">
+            <button type="button" class="btn" data-copy>Copy result</button>
+            <button type="button" class="btn ghost" data-sample>Load sample</button>
+          </div>
+        </form>
+
+        <form class="card calc" id="cDp" novalidate autocomplete="off">
+          <h2>Pressure, DP &amp; hydrostatic head</h2>
+          <div class="fields">
+            <label>Pressure value<input type="number" inputmode="decimal" name="pval" value="1.5" step="any"></label>
+            <label>Input unit
+              <select name="punit">
+                <option value="bar">bar</option>
+                <option value="kpa">kPa</option>
+                <option value="psi">psi</option>
+                <option value="mbar">mbar</option>
+                <option value="mmh2o">mmH2O</option>
+              </select>
+            </label>
+            <label>Tank span H (m)<input type="number" inputmode="decimal" name="h" value="16" min="0" step="any"></label>
+            <label>Product SG<input type="number" inputmode="decimal" name="sg" value="0.85" min="0.1" step="any"></label>
+            <label>Wet-leg height (m)<input type="number" inputmode="decimal" name="wet" value="0" min="0" step="any"></label>
+          </div>
+          <output aria-live="polite"></output>
+          <div class="row">
+            <button type="button" class="btn" data-copy>Copy result</button>
+            <button type="button" class="btn ghost" data-sample>Load sample</button>
+          </div>
+        </form>
+
+        <form class="card calc" id="cValve" novalidate autocomplete="off">
+          <h2>Valve stroke &amp; overfill margin <button type="button" class="tip" data-g="sil" aria-expanded="false" aria-label="What is SIL-2 overfill / LAHH?">?</button></h2>
+          <div class="fields">
+            <label>Tank diameter (m)<input type="number" inputmode="decimal" name="d" value="32" min="0.1" step="any"></label>
+            <label>Max inflow (m&sup3;/h)<input type="number" inputmode="decimal" name="flow" value="1500" min="0" step="any"></label>
+            <label>MOV stroke time (s)<input type="number" inputmode="decimal" name="stroke" value="45" min="0" step="any"></label>
+            <label>Detect + logic time (s)<input type="number" inputmode="decimal" name="detect" value="5" min="0" step="any"></label>
+            <label>Margin above LSHH (m)<input type="number" inputmode="decimal" name="margin" value="0.65" min="0" step="any"></label>
+          </div>
+          <output aria-live="polite"></output>
+          <div class="row">
+            <button type="button" class="btn" data-copy>Copy result</button>
+            <button type="button" class="btn ghost" data-sample>Load sample</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card log-card">
+        <div class="card-head">
+          <div>
+            <h2>Saved calculation log</h2>
+            <p class="meta">Stored locally in your browser for offline field reference.</p>
+          </div>
+          <span id="calcLogCnt" class="badge">0 saved</span>
+        </div>
+        <div class="row">
+          <button type="button" class="btn ghost" id="expCalcLogJson">Export JSON</button>
+          <button type="button" class="btn ghost" id="expCalcLogCsv">Export CSV</button>
+          <button type="button" class="btn ghost danger" id="clrCalcLog">Clear log</button>
+        </div>
+        <div id="calcLogList" class="grid log-grid"></div>
       </div>
     </section>
 
@@ -451,6 +889,15 @@
         <p class="lead">Filter by subsystem or search any PCS 7 block, Modbus code, SNMP OID, or OTDR rule.</p>
       </div>
 
+      <div class="card dt-card">
+        <span class="eyebrow">Interactive Diagnostics · 5 Fault Trees</span>
+        <h2>Guided troubleshooting decision trees</h2>
+        <p class="meta">Pick a live plant symptom and step through half-split field checks to isolate the root cause.</p>
+        <div id="treePicker" class="chips" role="group" aria-label="Select a troubleshooting scenario"></div>
+        <div id="treeStage" class="sub-panel" aria-live="polite"></div>
+      </div>
+
+      <h2 class="sh">Protocol &amp; block quick lookup (36 entries)</h2>
       <label class="search">
         <span>Search reference entries</span>
         <input type="search" id="q" autocomplete="off" placeholder="e.g. MRP, OID, 4-20, MonAnL, sync">
@@ -509,6 +956,17 @@
     </div>
   </dialog>
 
-  <script src="./js/app.js" defer></script>
+    <dialog id="searchDlg" class="search-dlg" aria-labelledby="searchH">
+    <div class="dlg-head">
+      <h2 id="searchH">Global Command Search</h2>
+      <button type="button" class="icon-btn" id="searchCloseX" aria-label="Close search">&times;</button>
+    </div>
+    <label class="sr-only" for="gSearchInput">Search across phases, calculators, network nodes, lessons, and reference entries</label>
+    <input type="search" id="gSearchInput" autocomplete="off" placeholder="Search calculators, phases, tags, NAMUR, MRP, MonAnL...">
+    <p id="gSearchMeta" class="meta sr-meta"></p>
+    <div id="gSearchResults" class="sr-list"></div>
+  </dialog>
+
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>
