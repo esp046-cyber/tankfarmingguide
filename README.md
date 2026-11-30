@@ -17,7 +17,10 @@ python3 -m http.server 8080
 Open http://localhost:8080/ (service worker works on localhost). All paths are relative.
 
 ## Updating
-Change files, then bump `CACHE` in `sw.js` (currently `tankfarming-v2026.2`) so installed apps refresh.
+Change files, then bump `CACHE` in `sw.js` (currently `tankfarming-v2026.3`) so installed apps refresh.
 
 ## Notes
 Planning aid only. Verify all values against the signed project specification, vendor manuals and authority requirements.
+
+## iPhone notes
+Tested design targets: iOS 15.4 to 16.7 Safari (iPhone 8 Plus, 414 x 736 pt). Open the live URL in Safari, tap Share, then Add to Home Screen. Splash screens are included for iPhone 8 Plus and iPhone 8/SE.

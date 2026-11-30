@@ -18,33 +18,60 @@
 <link rel="icon" href="./favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16x16.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="format-detection" content="telephone=no"><meta name="color-scheme" content="dark light">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="./assets/splash-1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="./assets/splash-750x1334.png">
 <link rel="stylesheet" href="./css/styles.css">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="brand"><img src="./icons/icon-96.png" alt="" width="36" height="36"><div><strong>Fujairah SCADA</strong><small>Tank Farm Guide 2026</small></div></div>
 <div class="actions"><button id="installBtn" class="btn">Install app</button><button id="themeBtn" class="btn ghost" aria-label="Change theme">Theme: auto</button></div></header>
 <nav class="nav" aria-label="Main"><ul role="tablist">
-<li><a href="#overview" role="tab" data-r="overview"><span aria-hidden="true">&#9673;</span>Overview</a></li>
+<li><a href="#overview" role="tab" data-r="overview"><span aria-hidden="true">&#9673;</span>Home</a></li>
+<li><a href="#learn" role="tab" data-r="learn"><span aria-hidden="true">&#9998;</span>Learn</a></li>
 <li><a href="#phases" role="tab" data-r="phases"><span aria-hidden="true">&#10003;</span>Phases</a></li>
 <li><a href="#architecture" role="tab" data-r="architecture"><span aria-hidden="true">&#9638;</span>Network</a></li>
 <li><a href="#calculators" role="tab" data-r="calculators"><span aria-hidden="true">&#8721;</span>Calcs</a></li>
 <li><a href="#reference" role="tab" data-r="reference"><span aria-hidden="true">&#9776;</span>Lookup</a></li></ul></nav>
 <main id="main">
 <section id="welcome" class="card welcome" hidden aria-labelledby="h-w"><h2 id="h-w">Welcome to the 2026 Fujairah Tank Farm SCADA Guide</h2>
-<p>New here? Three quick steps:</p><ol class="steps"><li><strong>Phase Tracker:</strong> follow the six project phases. Each task shows the deliverable, a Fujairah site tip and acceptance criteria. Tick tasks off and add notes.</li>
+<p>New here? Four quick steps:</p><ol class="steps"><li><strong>Phase Tracker:</strong> follow the six project phases. Each task shows the deliverable, a Fujairah site tip and acceptance criteria. Tick tasks off and add notes.</li>
 <li><strong>Network Failover Simulator:</strong> open Network, tap any node, then break the ring or fail a server to see what the system does.</li>
-<li><strong>Field Calculators:</strong> check tank ullage and HH setpoints, scale 4-20 mA loops and size I/O. Use the sample buttons to try them instantly.</li></ol>
+<li><strong>Field Calculators:</strong> check tank ullage and HH setpoints, scale 4-20 mA loops and size I/O. Use the sample buttons to try them instantly.</li><li><strong>Learn tab:</strong> new to tank farms? Read the six short lessons, then take the quiz.</li></ol>
 <div class="row"><button class="btn" id="wSample">Try with sample data</button><button class="btn ghost" id="wClose">Got it</button></div></section>
 <section id="overview" aria-labelledby="h-ov"><p class="kicker">Oil &amp; gas - petrochemical | Client: Port of Fujairah | United Arab Emirates</p>
 <h1 id="h-ov">Tank Farming SCADA: how to run the project</h1>
 <p class="lead">A field guide for delivering PCS 7 automation for a Fujairah tank terminal, from P&amp;ID freeze to hot commissioning.</p>
+<div class="tiles"><a class="tile" href="#learn"><b>New to tank farms?</b><span>Start with 6 short lessons</span></a><a class="tile" href="#phases"><b>Phase tracker</b><span>24 tasks with site tips</span></a><a class="tile" href="#architecture"><b>Failover simulator</b><span>Break a ring, fail a server</span></a><a class="tile" href="#calculators"><b>Calculators</b><span>Ullage, mA, fiber, fill time</span></a></div>
 <div class="grid">
 <article class="card"><h2>Control system</h2><p>Siemens SIMATIC S7-410-H <button type="button" class="tip" data-g="s7410h" aria-label="What is S7-410-H?">?</button> redundant AS on PCS 7, with ET 200SP HA / ET 200M Remote I/O panels in safe and hazardous zones.</p></article>
 <article class="card"><h2>Server and client layer</h2><p>Redundant OS server pair (A/B), Engineering Station, multi-client Operator Stations, OpenPCS 7 and Historian.</p></article>
 <article class="card"><h2>Network</h2><p>Dual redundant fiber rings on SCALANCE X switches (MRP, PRP or HSR) monitored by SINEMA Server with SNMP diagnostics.</p></article>
 <article class="card"><h2>Scope</h2><p>PCS 7 system and marshalling cabinets, Remote I/O panels, fiber network panels, radar ATG with multi-spot temperature and water bottom, SIL-rated overfill protection, MOV links (Modbus, PROFIBUS, PROFINET) and jetty/manifold interlocks.</p></article></div>
-<div class="card"><h2>Key terms</h2><p class="note">Tap a term for a plain-English explanation and why it matters on site.</p><div class="row" id="terms"></div></div><div class="card prog"><h2>Your progress</h2><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="ovBar"><i></i></div><p id="ovTxt" aria-live="polite">0% complete</p><div class="row"><a class="btn" href="#phases">Open phase tracker</a><button class="btn ghost" id="showTour">Show quick tour</button></div></div>
-<p class="note">Planning aid only. Always confirm figures and requirements against the signed project specification, vendor manuals and Port of Fujairah / authority requirements.</p></section>
+<div class="card"><h2>Key terms</h2><p class="note">Tap a term for a plain-English explanation and why it matters on site.</p><div class="row" id="terms"></div></div><div class="card prog"><h2>Your progress</h2><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="ovBar"><i></i></div><p id="ovTxt" aria-live="polite">0% complete</p><div id="stepper" class="stepper"></div><p><strong>Next task:</strong> <span id="nextTxt"></span></p><button class="btn" id="nextGo">Go to next task</button><div class="row"><a class="btn" href="#phases">Open phase tracker</a><button class="btn ghost" id="showTour">Show quick tour</button></div></div>
+<div class="card"><h2>Settings and help</h2><p id="offl" class="badge" role="status">Preparing offline use...</p><div class="row"><button class="btn ghost" id="txtBtn">Text size: normal</button><button class="btn ghost" id="shareBtn">Share this app</button></div></div><p class="note">Planning aid only. Always confirm figures and requirements against the signed project specification, vendor manuals and Port of Fujairah / authority requirements.</p></section>
+
+<section id="learn" aria-labelledby="h-le" hidden><h1 id="h-le">Learn: tank farm SCADA basics</h1><p class="lead">New to tank farms? Work through these in order. Each part takes a few minutes.</p>
+<h2 class="sh">Six short lessons</h2><div id="lessons"></div>
+<h2 class="sh">Typical signals for one tank</h2><div class="tw"><table><thead><tr><th>Signal</th><th>Type</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Radar level (ATG)</td><td>Analog in</td><td>Main level for inventory and the HH alarm</td></tr>
+<tr><td>Average temperature</td><td>Analog in</td><td>Volume correction</td></tr>
+<tr><td>Water bottom</td><td>Analog in</td><td>Free water under the product</td></tr>
+<tr><td>Independent HH level device</td><td>Digital in</td><td>Overfill trip, separate from gauging</td></tr>
+<tr><td>Inlet and outlet MOV position</td><td>Digital in</td><td>Confirms the line-up is real</td></tr>
+<tr><td>MOV open, close, stop</td><td>Digital out</td><td>Routing commands</td></tr>
+<tr><td>MOV torque and fault</td><td>Digital in</td><td>Early warning of a stuck valve</td></tr>
+<tr><td>Pressure or vacuum (fixed roof)</td><td>Analog in</td><td>Tank integrity</td></tr></tbody></table></div>
+<h2 class="sh">Tag name cheat sheet</h2><div class="tw"><table><thead><tr><th>Prefix</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td>LT</td><td>Level transmitter</td><td class="mono">TK101_LT_001</td></tr><tr><td>LSHH</td><td>Level switch high-high</td><td class="mono">TK101_LSHH_001</td></tr>
+<tr><td>LAHH, LAH, LAL</td><td>Level alarm high-high, high, low</td><td class="mono">TK101_LAHH_001</td></tr><tr><td>TT, PT, FT</td><td>Temperature, pressure, flow transmitter</td><td class="mono">TK101_TT_001</td></tr>
+<tr><td>MOV</td><td>Motor operated valve</td><td class="mono">TK101_MOV_IN</td></tr><tr><td>ZSO, ZSC</td><td>Position switch open, closed</td><td class="mono">TK101_MOV_IN_ZSO</td></tr></tbody></table></div>
+<p class="note">Naming varies by project. Always follow the project tag standard.</p>
+<h2 class="sh">Test yourself</h2><div class="card" id="quiz"></div>
+<h2 class="sh">Day-one site checklist</h2><div class="card"><ul class="cl" id="dayCl"></ul></div>
+<h2 class="sh">Engineer toolkit</h2><div class="card"><ul class="cl" id="kitCl"></ul></div>
+<h2 class="sh">Common beginner mistakes</h2><div class="card"><ul class="plain" id="mist"></ul></div>
+<h2 class="sh">Glossary</h2><label class="search">Search terms<input type="search" id="gq" placeholder="e.g. ullage, ATG, FAT"></label><div id="gloss" class="grid"></div></section>
 
 <section id="phases" aria-labelledby="h-ph" hidden><h1 id="h-ph">Execution phases</h1>
 <div class="card prog"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="phBar"><i></i></div><p id="phTxt" aria-live="polite"></p>
@@ -55,6 +82,7 @@
 <p class="lead">Tap or focus any node for specs. Use the switches to simulate faults. <button type="button" class="tip" data-g="mrp" aria-label="What is an MRP fiber ring?">?</button><button type="button" class="tip" data-g="sinema" aria-label="What is SINEMA NMS?">?</button></p>
 <div class="row sw"><label class="chk"><input type="checkbox" id="fBrk"> Break fiber ring</label><label class="chk"><input type="checkbox" id="fSrv"> Fail OS Server A</label><label class="chk"><input type="checkbox" id="fCpu"> Fail CPU A</label></div>
 <div class="card svgw"><svg id="arch" viewBox="0 0 760 400" role="img" aria-label="Tank farm network schematic"></svg></div>
+<p class="note">On a phone, tap a node name below, or swipe the diagram sideways.</p><div class="row" id="nodeBtns" role="group" aria-label="Network nodes"></div>
 <div class="card" id="nodeInfo" aria-live="polite"><h2>Select a node</h2><p>Details and failover behaviour appear here.</p></div>
 <p id="simMsg" class="badge ok" role="status"></p></section>
 
@@ -78,6 +106,22 @@
 <label>Channels per module<input type="number" inputmode="numeric" name="ch" value="16" min="1"></label>
 <label>Modules per remote station<input type="number" inputmode="numeric" name="ms" value="12" min="1"></label>
 <label>Ring devices (switches, stations, PLCs)<input type="number" inputmode="numeric" name="nd" value="60" min="0"></label>
+<output aria-live="polite"></output><div class="row"><button type="button" class="btn" data-copy>Copy result</button><button type="button" class="btn ghost" data-sample>Load Fujairah sample</button></div></form><form class="card" id="cFiber" onsubmit="return false"><h2>Fiber link loss budget</h2>
+<label>Link length (km)<input type="number" inputmode="decimal" name="len" value="1" min="0" step="any"></label>
+<label>Wavelength<select name="att"><option value="0.4">1310 nm (0.4 dB/km)</option><option value="0.25">1550 nm (0.25 dB/km)</option></select></label>
+<label>Connector pairs<input type="number" inputmode="numeric" name="cn" value="2" min="0"></label>
+<label>Loss per connector pair (dB)<input type="number" inputmode="decimal" name="cl" value="0.5" min="0" step="any"></label>
+<label>Splices<input type="number" inputmode="numeric" name="sp" value="0" min="0"></label>
+<label>Loss per splice (dB)<input type="number" inputmode="decimal" name="sl" value="0.1" min="0" step="any"></label>
+<label>Design margin (dB)<input type="number" inputmode="decimal" name="mg" value="1.5" min="0" step="any"></label>
+<label>Measured OTDR loss (dB)<input type="number" inputmode="decimal" name="ms" step="any" placeholder="optional"></label>
+<output aria-live="polite"></output><div class="row"><button type="button" class="btn" data-copy>Copy result</button><button type="button" class="btn ghost" data-sample>Load Fujairah sample</button></div></form>
+<form class="card" id="cFill" onsubmit="return false"><h2>Time to reach HH</h2>
+<label>Diameter (m)<input type="number" inputmode="decimal" name="d" value="32" min="0" step="any"></label>
+<label>Shell height (m)<input type="number" inputmode="decimal" name="h" value="20" min="0" step="any"></label>
+<label>Current level (m)<input type="number" inputmode="decimal" name="l" value="14.5" min="0" step="any"></label>
+<label>HH level (m)<input type="number" inputmode="decimal" name="hh" value="19" min="0" step="any"></label>
+<label>Inflow (m3/h)<input type="number" inputmode="decimal" name="fl" value="1500" min="0" step="any"></label>
 <output aria-live="polite"></output><div class="row"><button type="button" class="btn" data-copy>Copy result</button><button type="button" class="btn ghost" data-sample>Load Fujairah sample</button></div></form></div></section>
 
 <section id="reference" aria-labelledby="h-re" hidden><h1 id="h-re">Tag, protocol and troubleshooting lookup</h1>
@@ -86,7 +130,7 @@
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="instDlg" aria-labelledby="instH"><h2 id="instH">Install this app</h2><p>Installing gives full-screen use and offline access on site.</p>
-<h3>iPhone / iPad (Safari)</h3><ol class="steps"><li>Tap the <strong>Share</strong> button.</li><li>Scroll and tap <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>.</li></ol>
+<h3>iPhone / iPad (Safari)</h3><ol class="steps"><li>Open this page in <strong>Safari</strong>, then tap the <strong>Share</strong> button (square with an arrow, bottom centre of the screen).</li><li>Scroll and tap <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>.</li></ol>
 <h3>Android (Chrome)</h3><ol class="steps"><li>Tap the <strong>three-dot menu</strong>.</li><li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Tap <strong>Install</strong>.</li></ol>
 <h3>Desktop (Edge or Chrome)</h3><ol class="steps"><li>Click the <strong>install icon</strong> at the right end of the address bar.</li><li>If you do not see it, open the menu: Edge &gt; Apps &gt; Install this site as an app, or Chrome &gt; Cast, save and share &gt; Install page as app.</li><li>Click <strong>Install</strong>.</li></ol>
 <button class="btn" id="instClose">Close</button></dialog>

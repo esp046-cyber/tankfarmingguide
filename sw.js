@@ -1,8 +1,10 @@
-const CACHE='tankfarming-v2026.2';
+const CACHE='tankfarming-v2026.3';
 const ASSETS=[
  "./",
  "./apple-touch-icon.png",
  "./assets/og-image.png",
+ "./assets/splash-1242x2208.png",
+ "./assets/splash-750x1334.png",
  "./css/styles.css",
  "./favicon.ico",
  "./favicon.svg",

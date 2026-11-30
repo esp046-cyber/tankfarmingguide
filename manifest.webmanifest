@@ -94,6 +94,16 @@
   ],
   "shortcuts": [
     {
+      "name": "Learn the basics",
+      "url": "./#learn",
+      "icons": [
+        {
+          "src": "icons/icon-96.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
       "name": "Phase tracker",
       "url": "./#phases",
       "icons": [
