@@ -1035,3 +1035,484 @@ dialog::backdrop { background: rgba(2, 6, 23, 0.7); backdrop-filter: blur(6px); 
   .card, .ph, #nodeInfo { border: 1px solid #999; box-shadow: none; break-inside: avoid; }
   .ph[data-open="false"] > ul { display: grid !important; }
 }
+
+
+/* ---------------------------------------------------------------------------
+ * Phase 1 Additions: Global Search, Pinned Tools, Calc Log & Alarm Bar SVG
+ * ------------------------------------------------------------------------ */
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-1);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.link-plain { color: var(--cyan); text-decoration: none; font-weight: 600; }
+.link-plain:hover { text-decoration: underline; }
+
+.calc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.calc-head h2 { margin-bottom: var(--space-1); }
+
+.pin-btn { flex-shrink: 0; font-size: 1.15rem; color: var(--text-muted); }
+.pin-btn.pinned {
+  color: var(--warn);
+  border-color: rgba(251, 191, 36, 0.45);
+  background: var(--warn-bg);
+}
+
+.cal-pts {
+  padding-top: var(--space-2);
+  border-top: 1px dashed var(--border);
+}
+
+.alarm-bar {
+  width: 100%;
+  height: 36px;
+  display: block;
+  margin-top: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.alarm-bar .ab-bad { fill: var(--bad); opacity: 0.75; }
+.alarm-bar .ab-warn { fill: var(--warn); opacity: 0.75; }
+.alarm-bar .ab-ok { fill: var(--ok); opacity: 0.75; }
+.alarm-bar .ab-tick { stroke: var(--text); stroke-width: 0.6; }
+
+.log-card { margin-top: var(--space-2); }
+.log-grid { margin-top: var(--space-4); }
+.log-pre {
+  margin: var(--space-2) 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-x: auto;
+  max-height: 200px;
+}
+
+.search-dlg { width: min(620px, calc(100vw - 1.5rem)); }
+.sr-meta { margin: var(--space-2) 0; font-size: 0.82rem; }
+.sr-list {
+  display: grid;
+  gap: var(--space-2);
+  max-height: min(55vh, 420px);
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.sr-item {
+  width: 100%;
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  display: grid;
+  gap: 0.2rem;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.sr-item:hover, .sr-item:focus-visible {
+  border-color: var(--cyan);
+  background: var(--surface-3);
+}
+.sr-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.sr-sub { color: var(--text-muted); font-size: 0.84rem; }
+
+@media (max-width: 520px) {
+  #searchBtn kbd { display: none; }
+}
+
+
+/* ---------------------------------------------------------------------------
+ * Phase 2 Additions: 9-Level Pathway, Loop/OT SVGs & Troubleshooting Trees
+ * ------------------------------------------------------------------------ */
+.ov-learn {
+  margin: var(--space-3) 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.lvl-card { padding: 0; overflow: hidden; }
+.lvl-card.is-done { border-color: rgba(52, 211, 153, 0.35); }
+.lvl-card > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.lvl-card > summary::-webkit-details-marker { display: none; }
+.lvl-card > summary:hover { background: var(--surface-2); }
+.lvl-sum-left { display: flex; align-items: center; gap: var(--space-3); }
+.lvl-sum-left .meta { display: block; font-size: 0.84rem; }
+.lvl-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--cyan-soft);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+}
+.lvl-card.is-done .lvl-num {
+  background: var(--ok-bg);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: var(--ok);
+}
+.lvl-body {
+  padding: 0 var(--space-5) var(--space-5);
+  display: grid;
+  gap: var(--space-3);
+}
+.lvl-check {
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.lvl-fb { margin-top: var(--space-2); font-weight: 600; color: var(--text); }
+
+/* Loop & OT Security Interactive SVGs (reuse #arch styling tokens) */
+#loopSvg, #otSvg {
+  width: 100%;
+  min-width: 580px;
+  height: auto;
+  display: block;
+}
+#loopSvg .zone-haz { fill: var(--bad-bg); stroke: rgba(248, 113, 113, 0.4); stroke-dasharray: 5 4; stroke-width: 1.5; }
+#loopSvg .zone-safe { fill: var(--ok-bg); stroke: rgba(52, 211, 153, 0.35); stroke-dasharray: 5 4; stroke-width: 1.5; }
+#loopSvg .lk, #otSvg .lk { stroke: var(--border-strong); stroke-width: 2; }
+#otSvg .lk.sync { stroke: var(--cyan); stroke-dasharray: 4 3; }
+#loopSvg .lbl-sub, #otSvg .lbl-sub { fill: var(--text-muted); font-size: 10px; font-family: var(--font-mono); font-weight: 700; }
+#loopSvg .n, #otSvg .n { cursor: pointer; outline: none; }
+#loopSvg .n rect, #otSvg .n rect {
+  fill: var(--surface-2);
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  transition: fill var(--dur) var(--ease), stroke var(--dur) var(--ease);
+}
+#loopSvg .n:hover rect, #loopSvg .n:focus-visible rect,
+#otSvg .n:hover rect, #otSvg .n:focus-visible rect { stroke: var(--cyan); fill: var(--surface-3); }
+#loopSvg .n.sel rect, #otSvg .n.sel rect { stroke: var(--accent); stroke-width: 2.5; }
+#loopSvg .ntitle, #otSvg .ntitle { fill: var(--text); font-size: 11.5px; font-weight: 700; }
+#loopSvg .st, #otSvg .st { fill: var(--text-muted); font-size: 9.5px; font-family: var(--font-mono); font-weight: 700; }
+
+.sub-panel {
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+/* Troubleshooting Decision Tree */
+.dt-trail {
+  margin: var(--space-2) 0 var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-3) 1.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+}
+.dt-question {
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  border: 1px solid var(--cyan);
+}
+.dt-result {
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  border-left: 4px solid var(--ok);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+
+/* ---------------------------------------------------------------------------
+ * Phase 3 Additions: 10 Interactive SCADA & Plant Simulators + Canvas Trend
+ * ------------------------------------------------------------------------ */
+.sim-tabs {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+}
+
+.sim-pane { display: grid; gap: var(--space-4); }
+
+.sim-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-3);
+}
+.sim-controls input[type="range"] {
+  min-height: 36px;
+  padding: 0;
+  accent-color: var(--cyan);
+  background: transparent;
+  border: 0;
+}
+
+.ov-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: var(--space-3);
+}
+.metric-pill {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 0.2rem;
+}
+.metric-pill span { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+.metric-pill strong { font-size: 1rem; color: var(--text); }
+
+/* 4-Layer Operational Breakdown Grid */
+.sim-4grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-3);
+}
+.sim-4card {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.sim-4card p { font-size: 0.88rem; margin: 0; color: var(--text); }
+
+/* Simulator Event Log */
+.sim-log {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.sim-log ul {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+}
+.sim-log li.ev-ok { color: var(--ok); }
+.sim-log li.ev-warn { color: var(--warn); }
+.sim-log li.ev-bad { color: var(--bad); font-weight: 600; }
+
+/* Shared Simulator SVGs */
+.sim-svg-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.sim-svg { width: 100%; min-width: 560px; height: auto; display: block; }
+.sim-svg .sim-box { fill: var(--surface-1); stroke: var(--border-strong); stroke-width: 1.6; }
+.sim-svg .sim-box.bad { fill: var(--bad-bg); stroke: var(--bad); stroke-width: 2; }
+.sim-svg .sim-box.sis { stroke: var(--cyan); stroke-width: 2; }
+.sim-svg .sim-tank { fill: var(--surface-1); stroke: var(--border-strong); stroke-width: 2; }
+.sim-svg .sim-liq { fill: rgba(56, 189, 248, 0.36); transition: y 240ms linear, height 240ms linear; }
+.sim-svg .sim-liq.bad { fill: rgba(248, 113, 113, 0.45); }
+.sim-svg .sim-water { fill: rgba(3, 105, 161, 0.72); }
+.sim-svg .sim-obs { fill: var(--warn); }
+.sim-svg .sim-beam { stroke: var(--cyan); stroke-width: 2.2; stroke-dasharray: 5 4; }
+.sim-svg .sim-beam.bad { stroke: var(--bad); }
+.sim-svg .sim-hh-line { stroke: var(--bad); stroke-width: 1.8; stroke-dasharray: 6 4; }
+.sim-svg .sim-warn-line { stroke: var(--warn); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.sim-svg .sim-bpcs-mark { stroke: var(--cyan); stroke-width: 3; }
+.sim-svg .sim-pipe { fill: none; stroke-width: 7; stroke-linecap: round; }
+.sim-svg .sim-pipe-off { stroke: var(--surface-3); }
+.sim-svg .sim-pipe-ready { stroke: var(--border-strong); }
+.sim-svg .sim-pipe-on { stroke: var(--cyan); }
+.sim-svg .sim-pipe-bad { stroke: var(--bad); stroke-dasharray: 8 6; }
+.sim-svg .sim-vlv { fill: var(--surface-1); stroke: var(--border-strong); stroke-width: 1.8; }
+.sim-svg .sim-vlv.on { fill: var(--ok-bg); stroke: var(--ok); }
+.sim-svg .sim-pump { fill: var(--surface-1); stroke: var(--border-strong); stroke-width: 2; }
+.sim-svg .sim-pump.on { fill: var(--ok-bg); stroke: var(--ok); }
+.sim-svg .sim-pump-tri { fill: var(--text); }
+.sim-svg .sim-lbl { fill: var(--text); font-size: 12px; font-weight: 700; }
+.sim-svg .sim-sub { fill: var(--text-muted); font-size: 10px; font-family: var(--font-mono); font-weight: 600; }
+.sim-svg .sim-x { fill: var(--bad); font-size: 14px; font-weight: 800; }
+
+/* PCS 7 APL Faceplate Mockup */
+.apl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-4);
+}
+.fp-screen {
+  margin: var(--space-3) 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+}
+.fp-icon {
+  min-width: 150px;
+  text-align: center;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 2px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.fp-icon.ok { border-color: var(--ok); color: var(--ok); background: var(--ok-bg); }
+.fp-icon.bad { border-color: var(--bad); color: var(--bad); background: var(--bad-bg); }
+.fp-locks { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; }
+
+/* Interactive C&E Matrix */
+.ce-table .ce-row { cursor: pointer; }
+.ce-table .ce-row.active { background: var(--cyan-soft); }
+.ce-table .ce-cell { text-align: center; }
+
+/* PID Live Trend Canvas */
+.pid-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+/* S7-410-H Scan Cycle Boxes */
+.scan-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: var(--space-3);
+}
+.scan-box {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 0.2rem;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.scan-box.active {
+  border-color: var(--cyan);
+  background: var(--cyan-soft);
+  box-shadow: 0 0 0 2px var(--cyan-soft);
+}
+
+
+/* ---------------------------------------------------------------------------
+ * Phase 4 & 5 Additions: High-Contrast AAA Theme, Exec KPIs & Commissioning UI
+ * ------------------------------------------------------------------------ */
+:root[data-theme="hc"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --bg-grad: none;
+  --surface-1: #0a0a0a;
+  --surface-2: #141414;
+  --surface-3: #1f1f1f;
+  --glass: rgba(0, 0, 0, 0.96);
+  --border: #737373;
+  --border-strong: #ffffff;
+
+  --text: #ffffff;
+  --text-muted: #e5e5e5;
+  --accent: #ff9f1c;
+  --accent-ink: #000000;
+  --accent-soft: rgba(255, 159, 28, 0.25);
+  --cyan: #5ce1e6;
+  --cyan-soft: rgba(92, 225, 230, 0.22);
+
+  --ok: #4ade80;
+  --ok-bg: rgba(74, 222, 128, 0.22);
+  --warn: #fde047;
+  --warn-bg: rgba(253, 224, 71, 0.22);
+  --bad: #ff6b6b;
+  --bad-bg: rgba(255, 107, 107, 0.25);
+
+  --shadow-sm: none;
+  --shadow-md: none;
+}
+
+/* Executive Commissioning KPI Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-3);
+}
+.kpi-tile {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  text-align: left;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.kpi-tile:hover { transform: translateY(-2px); border-color: var(--cyan); }
+.kpi-tile strong { font-size: 1.65rem; line-height: 1.1; letter-spacing: -0.02em; }
+
+.row-inline { display: inline-flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.mini-search { min-width: 210px; max-width: 280px; }
+.mini-sel { min-height: 36px; padding: 0.25rem 0.5rem; font-size: 0.82rem; min-width: 108px; }
+.mini-btn { min-height: 36px; padding: 0.25rem 0.65rem; font-size: 1.1rem; line-height: 1; }
+
+.comm-table input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; }
+.punch-item.is-closed { opacity: 0.78; border-color: rgba(52, 211, 153, 0.35); }
+.daily-pre { max-height: 460px; font-size: 0.84rem; line-height: 1.55; }
+.cap-dom-grid { margin-top: var(--space-3); }
+
+@media print {
+  .sim-tabs, #loopAddForm, #punchAddForm, #loopFilters, #punchFilters, #dailyForm, .kpi-strip { display: none !important; }
+  .daily-pre { max-height: none !important; border: 0 !important; background: #fff !important; color: #000 !important; }
+}
