@@ -63,3 +63,33 @@ dialog h3{margin:var(--s3) 0 var(--s1);font-size:1rem;color:var(--ac)}dialog::ba
 textarea{display:block;width:100%;margin-top:var(--s1);padding:var(--s2);font:inherit;background:var(--bg);color:var(--tx);border:2px solid var(--bd);border-radius:8px;min-height:64px}
 @media(max-width:480px){.top .btn{padding:var(--s2);font-size:.85rem}.brand small{display:none}.ph details{margin-left:0}}
 @media print{.welcome,dialog,#pop,#terms{display:none!important}textarea{border-color:#000;background:#fff;color:#000}}
+
+:root{--glass:rgba(28,34,39,.86);--grid:rgba(255,255,255,.035);--r:16px}
+@media(prefers-color-scheme:light){:root[data-theme=auto]{--glass:rgba(255,255,255,.9);--grid:rgba(0,0,0,.05)}}
+:root[data-theme=day]{--glass:rgba(255,255,255,.9);--grid:rgba(0,0,0,.05)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:1rem;-webkit-tap-highlight-color:rgba(217,83,30,.2);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;overscroll-behavior-y:none}
+a,button,summary,label,input,select,.chip{touch-action:manipulation}
+h1{font-size:clamp(1.45rem,5.5vw,2.1rem);letter-spacing:-.01em;text-wrap:balance}
+.card{border-radius:var(--r)}output,.mono,td{font-variant-numeric:tabular-nums}
+@supports((-webkit-backdrop-filter:none) or (backdrop-filter:none)){.nav{background:var(--glass);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}}
+.top{box-shadow:0 2px 12px rgba(0,0,0,.35)}
+select{display:block;width:100%;min-height:44px;margin-top:var(--s1);padding:var(--s2) var(--s3);font-size:1rem;background:var(--bg);color:var(--tx);border:2px solid var(--bd);border-radius:8px}
+.hint{margin:0 0 var(--s2);color:var(--mut);font-size:.88rem}
+.tiles{display:grid;gap:var(--s2);grid-template-columns:1fr 1fr;margin:var(--s3) 0}
+.tile{display:flex;flex-direction:column;gap:var(--s1);min-height:88px;padding:var(--s3);border-radius:var(--r);border:1px solid var(--bd);border-top:4px solid var(--pri);background:linear-gradient(160deg,var(--bg2),var(--bg));color:var(--tx);text-decoration:none}
+.tile span{color:var(--mut);font-size:.85rem}.tile:active{transform:scale(.98)}
+.stepper{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s1);margin:var(--s3) 0}
+.seg{position:relative;display:flex;align-items:flex-end;justify-content:center;height:44px;border-radius:8px;background:var(--bd);overflow:hidden;text-decoration:none;font-weight:700;font-size:.8rem;padding-bottom:4px}
+.seg i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,var(--pri),var(--pri2))}.seg span{position:relative;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.sh{margin:var(--s5) 0 var(--s2);font-size:1.15rem;color:var(--ac)}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:var(--r);background:var(--bg2)}table{border-collapse:collapse;width:100%;min-width:460px;font-size:.92rem}th,td{text-align:left;padding:var(--s2) var(--s3);border-bottom:1px solid var(--bd);vertical-align:top}th{color:var(--ac)}
+.cl,.plain{list-style:none;margin:0;padding:0}.cl li label{display:flex;gap:var(--s2);min-height:44px;align-items:flex-start;padding:var(--s1) 0;font-weight:400}
+.plain li{padding:var(--s2) 0 var(--s2) var(--s4);position:relative}.plain li::before{content:"\26A0";position:absolute;left:0;color:var(--ac)}
+.opts{display:grid;gap:var(--s2);margin:var(--s3) 0}.opt{justify-content:flex-start;text-align:left}.opt.good{background:var(--ok);border-color:var(--ok);color:#06210f}.opt:disabled{opacity:.92;cursor:default}
+.ls{border:1px solid var(--bd);border-radius:var(--r);background:var(--bg2);margin:var(--s2) 0}.ls summary{min-height:56px;padding:0 var(--s3);display:flex;align-items:center;font-weight:700;cursor:pointer}.ls p{margin:0;padding:0 var(--s3) var(--s3)}
+.chip.bad{border-color:var(--bad);color:var(--bad)}.chip[aria-pressed=true]{border-color:var(--pri);background:var(--bg2)}
+@media(max-width:360px){.nav a{font-size:.68rem}.tiles{grid-template-columns:1fr}}
+@media(max-height:480px) and (orientation:landscape){.nav a{min-height:44px;flex-direction:row;gap:var(--s2)}}
+@media(min-width:768px){.tiles{grid-template-columns:repeat(4,1fr)}}
+@media print{.tiles,.stepper,.opts{display:none!important}}
